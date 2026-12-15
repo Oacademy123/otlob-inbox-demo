@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otlob | Restaurant inbox</title>
+<meta name="description" content="Otlob's restaurant inbox demo. Sample conversations only.">
+<style>
+html{background:#f2f0ed}body{margin:0;padding:24px 16px}.oi-shell{max-width:1248px;margin:auto}[hidden]{display:none!important}@media(max-width:480px){body{padding:8px}}
+.oi-shell{--oi-gold:#efc367;--oi-light:#fff5d9;--oi-ink:#222120;--oi-muted:#595755;--oi-rule:#e4e1df;--oi-canvas:#f5f4f2;--oi-paper:#fff; color:var(--oi-ink); background:var(--oi-paper); border:1px solid var(--oi-rule); border-radius:17px; overflow:hidden; font:14px/1.45 system-ui,sans-serif; text-align:start;}
+.oi-shell *, .oi-shell *::before,.oi-shell *::after{box-sizing:border-box}
+.oi-shell h1,.oi-shell h2,.oi-shell h3,.oi-shell p{margin:0;line-height:1.2;letter-spacing:normal}
+.oi-shell h2{font:700 16px/1.25 system-ui,sans-serif;overflow-wrap:anywhere}.oi-shell h3{font:650 13px/1.3 system-ui,sans-serif}
+.oi-shell button,.oi-shell input,.oi-shell textarea{font:inherit;color:inherit}
+.oi-shell button{cursor:pointer;border:1px solid var(--oi-rule);background:#fff;border-radius:8px;min-height:44px;padding:5px 10px;font-weight:650}
+.oi-shell button:hover:not(:disabled){background:var(--oi-light);border-color:#a08040}.oi-shell button:disabled{opacity:.5;cursor:default}
+.oi-shell :focus-visible{outline:2px solid #97651a;outline-offset:2px}
+.oi-top{display:flex;align-items:center;gap:12px;padding:15px 16px;background:#232221;color:white;min-width:0}
+.oi-top h1{font:720 clamp(20px,3.7vw,29px)/1.1 system-ui,sans-serif;letter-spacing:-.045em;margin-top:3px}
+.oi-mark{display:grid;place-items:center;background:var(--oi-gold);color:var(--oi-ink);width:39px;height:39px;flex:none;border-radius:12px}.oi-mark svg{width:22px;height:22px}
+.oi-kicker{color:#e0ddd9;font-size:11px}.oi-demo{display:flex;align-items:center;gap:6px;border:1px solid #66635e;border-radius:30px;padding:5px 9px;margin-inline-start:auto;color:#fff6e1;font-size:11px}.oi-demo>span{width:6px;height:6px;border-radius:50%;background:var(--oi-gold)}
+.oi-layout{display:grid;grid-template-columns:minmax(0,1fr)}
+.oi-inbox,.oi-chat,.oi-context{min-width:0}
+.oi-listhead,.oi-threadhead,.oi-context-head{display:flex;align-items:center;gap:8px;padding:13px 12px;min-height:66px}
+.oi-listhead>span{margin-left:auto;color:var(--oi-muted);background:#f3f1ee;padding:4px 7px;border-radius:20px;font-size:11px;white-space:nowrap}
+.oi-search{margin:0 12px 8px;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 9px;border:1px solid var(--oi-rule);border-radius:8px;background:#f7f6f4;color:var(--oi-muted)}.oi-search svg,.oi-actions svg,.oi-profile svg{flex:none}.oi-search input{width:100%;min-width:0;min-height:42px;border:0;background:transparent;color:var(--oi-ink);padding:0 1px;font-size:13px}
+.oi-filters{display:flex;flex-wrap:wrap;gap:3px;padding:0 10px 8px}.oi-filters button,.oi-compose-modes button{padding:4px 7px;border-color:transparent;background:transparent;font-weight:650;font-size:11px}
+.oi-filters button[aria-pressed=true],.oi-compose-modes button[aria-pressed=true]{color:#fff;background:#272523;border-color:#272523}
+.oi-filters button[aria-pressed=true]:hover,.oi-compose-modes button[aria-pressed=true]:hover{background:#3a3530;color:white}
+.oi-list{list-style:none;margin:0;padding:0}.oi-list li{border-top:1px solid #efedeb}
+.oi-list .oi-row{border:0;border-left:3px solid transparent;border-radius:0;width:100%;text-align:start;display:flex;gap:9px;align-items:flex-start;padding:11px 9px;background:white}.oi-list .oi-row[aria-pressed=true]{background:var(--oi-light);border-left-color:#a67524}.oi-list .oi-row:focus-visible{outline-offset:-3px}
+.oi-avatar{display:grid;place-items:center;background:#f4dfbc;color:#56401c;border-radius:50%;width:34px;height:34px;flex:0 0 34px;font-size:11px;font-weight:750}.oi-avatar[data-id='2']{background:#e7e3df;color:#3d3834}.oi-avatar[data-id='3']{background:#f4e9cb;color:#4e401a}.oi-avatar[data-id='4']{background:#e8e6e4;color:#484442}
+.oi-rowcontent{display:grid;gap:3px;min-width:0;flex:1}.oi-rowtitle{display:flex;gap:4px;align-items:baseline;justify-content:space-between}.oi-rowtitle b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}.oi-shell time{font-size:10px;color:var(--oi-muted);white-space:nowrap;font-variant-numeric:tabular-nums}.oi-snippet{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:450;color:var(--oi-muted)}.oi-rowtags{display:flex;gap:5px;align-items:center;margin-top:2px}.oi-rowtags span{font-size:10px;background:#eeece9;color:#45413d;border-radius:20px;padding:2px 6px}.oi-rowtags strong{background:var(--oi-gold);font-size:10px;line-height:17px;min-width:17px;border-radius:50%;text-align:center;margin-left:auto}.oi-listfoot,.oi-empty{border-top:1px solid var(--oi-rule);color:var(--oi-muted);font-size:12px;padding:12px}.oi-empty{display:grid;justify-items:start;gap:8px}
+.oi-threadhead{min-width:0;border-bottom:1px solid var(--oi-rule)}.oi-threadhead>div{min-width:0}.oi-threadhead>div>span{color:var(--oi-muted);font-size:11px}.oi-threadhead .oi-back,.oi-context-head .oi-back{display:grid;place-items:center;width:44px;flex:none;padding:0}.oi-detailsbtn{margin-left:auto;font-size:12px!important}
+.oi-chat{background:white}.oi-log{display:flex;align-items:flex-start;flex-direction:column;gap:9px;padding:12px 10px 14px;min-height:285px;max-height:360px;overflow:auto;overscroll-behavior:contain;background-color:var(--oi-canvas);background-image:radial-gradient(#dfdcd8 0.6px,transparent .7px);background-size:12px 12px}.oi-log:focus-visible{outline-offset:-3px}
+.oi-day{width:100%;display:grid;place-items:center;margin-bottom:1px;color:var(--oi-muted);font-size:10px}.oi-day>span{background:#fff;border:1px solid var(--oi-rule);padding:3px 9px;border-radius:22px}
+.oi-message{display:grid;gap:2px;max-width:93%;padding:7px 9px 5px;border:1px solid #dfdcda;border-radius:2px 11px 11px 11px;background:#fff;font-size:13px;overflow-wrap:anywhere}.oi-message time{text-align:end}.oi-message.oi-reply{align-self:flex-end;border-color:#e9ce92;background:#fff3d3;border-radius:11px 2px 11px 11px}.oi-message.oi-note{align-self:center;border:1px dashed #a2824d;background:#fffaf0;border-radius:9px;width:95%}.oi-meta{display:flex;align-items:center;gap:4px;font-weight:700;color:#615033;font-size:10px}.oi-meta svg{width:13px;height:13px}.oi-text{white-space:pre-wrap}
+.oi-compose{border-top:1px solid var(--oi-rule);padding:7px 10px 10px}.oi-compose-modes,.oi-quick,.oi-sendrow{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.oi-compose-modes button,.oi-actions button{display:inline-flex;gap:4px;align-items:center;justify-content:center}.oi-compose-modes svg{width:14px;height:14px}.oi-quick{margin:5px 0}.oi-quick button{font-size:11px;padding:4px 7px}.oi-draft textarea{display:block;width:100%;border:1px solid #d9d5d1;border-radius:8px;padding:8px;background:#faf9f8;resize:vertical;min-height:54px;max-height:180px;font-size:13px}.oi-draft-note textarea{border-style:dashed;border-color:#a2824d;background:#fffaf0;margin-top:5px}.oi-sendrow{margin-top:7px;justify-content:space-between}.oi-sendrow span,.oi-hint{font-size:11px;color:var(--oi-muted)}.oi-sendrow .oi-primary{background:var(--oi-gold);border-color:#ad7e29;font-size:12px}.oi-compose .oi-hint{padding:12px 2px}
+.oi-context{background:#fbfaf9}.oi-context-head{border-bottom:1px solid var(--oi-rule)}.oi-profile{display:grid;justify-items:start;gap:6px;padding:13px 12px}.oi-profile>.oi-avatar{width:43px;height:43px}.oi-profile>span:last-child{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--oi-muted)}.oi-profile svg{width:14px;height:14px}
+.oi-sideblock{padding:12px;border-top:1px solid var(--oi-rule)}.oi-sideblock h3{margin-bottom:9px}.oi-order{display:grid;gap:6px;background:#fff;padding:8px;border-radius:9px;border:1px solid var(--oi-rule);font-size:12px;overflow-wrap:anywhere}.oi-order>div{display:flex;align-items:center;gap:5px}.oi-order>span,.oi-field>span{color:var(--oi-muted);font-size:11px}.oi-order strong{justify-self:start;padding:3px 6px;border-radius:10px;background:var(--oi-light);color:#654712;font-size:10px}.oi-field{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:4px 0}.oi-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.oi-actions button{font-size:11px}.oi-actions svg{width:13px;height:13px}
+.oi-footer{display:flex;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;padding:10px 12px;background:#faf9f8;border-top:1px solid var(--oi-rule);color:var(--oi-muted);font-size:11px}.oi-footer>span:first-child{display:flex;gap:5px;align-items:center;font-weight:650}.oi-footer svg{width:14px;height:14px}
+.oi-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.oi-shell[data-view=inbox] .oi-chat,.oi-shell[data-view=inbox] .oi-context,.oi-shell[data-view=chat] .oi-inbox,.oi-shell[data-view=chat] .oi-context,.oi-shell[data-view=details] .oi-inbox,.oi-shell[data-view=details] .oi-chat{display:none}
+@media(min-width:880px){
+.oi-layout{grid-template-columns:minmax(210px,1fr) minmax(315px,1.75fr) minmax(182px,.88fr);align-items:stretch}
+.oi-shell[data-view] .oi-inbox,.oi-shell[data-view] .oi-chat,.oi-shell[data-view] .oi-context{display:block}
+.oi-shell .oi-back,.oi-shell .oi-detailsbtn{display:none}
+.oi-chat{border-inline:1px solid var(--oi-rule)}.oi-top{padding:18px 19px}.oi-log{min-height:315px;max-height:315px;padding-inline:15px}.oi-compose{padding-inline:13px}.oi-filters button,.oi-compose-modes button,.oi-quick button{min-height:32px}.oi-context-head{padding:13px 12px}
+}
+.oi-filters{gap:2px;padding-inline:8px}.oi-filters button{padding-inline:5px}
+@media(max-width:370px){.oi-threadhead>.oi-avatar{display:none}.oi-top{gap:8px;padding-inline:10px}.oi-mark{width:34px;height:34px}}
+@media(min-width:880px){.oi-log{min-height:360px;max-height:360px}}
+
+.oi-login{max-width:460px;margin:clamp(20px,8vh,80px) auto}.oi-login-body{display:grid;gap:14px;padding:20px}.oi-login-body p{line-height:1.5;color:var(--oi-muted)}
+.oi-gate{display:grid;gap:12px}.oi-gate label{display:grid;gap:5px;font-weight:650}.oi-gate input{width:100%;min-height:44px;border:1px solid #c8c4bf;background:#faf9f8;border-radius:8px;padding:8px;font-weight:400}.oi-gate button,.oi-shell .oi-exit{background:var(--oi-gold);color:var(--oi-ink);border-color:#ad7e29}.oi-gate #login-error{color:#a12923;font-weight:650}.oi-shell .oi-exit{font-size:11px;min-height:38px;flex:none}.oi-exit:hover:not(:disabled){color:var(--oi-ink)}
+@media(max-width:480px){#inbox-app .oi-demo{display:none}#inbox-app .oi-exit{margin-inline-start:auto}}
+</style>
+</head>
+<body>
+<section class="oi-shell oi-login" id="demo-login" aria-labelledby="login-heading">
+  <header class="oi-top">
+    <div class="oi-mark" data-icon="inbox"></div>
+    <div><div class="oi-kicker">Otlob · Restaurant operations</div><h1 id="login-heading">Restaurant inbox</h1></div>
+    <span class="oi-demo"><span></span><b>Demo</b></span>
+  </header>
+  <div class="oi-login-body">
+    <h2>Try the sample inbox</h2>
+    <p>This is a demo sign-in, not a secure login. Use <b>Ahmed</b> for both fields. Don't enter a password you use elsewhere.</p>
+    <form class="oi-gate" autocomplete="off" id="demo-gate">
+      <label>Test username<input id="demo-user" type="text" required maxlength="64" autocapitalize="none" spellcheck="false" autocomplete="off"></label>
+      <label>Test password<input id="demo-pass" type="password" required maxlength="64" autocomplete="off"></label>
+      <p id="login-error" role="alert" hidden>That didn't match. Enter Ahmed in both fields; it is case-sensitive.</p>
+      <button type="submit" id="login-button" disabled>Open demo inbox</button>
+    </form>
+  </div>
+</section>
+<main class="oi-shell" data-view="inbox" id="inbox-app" hidden>
+  <header class="oi-top">
+    <div class="oi-mark" data-icon="inbox"></div>
+    <div><div class="oi-kicker">Otlob · Restaurant operations</div><h1>Restaurant inbox</h1></div>
+    <span class="oi-demo"><span></span><b>Demo</b></span>
+    <button type="button" class="oi-exit">Exit demo</button>
+  </header>
+  <div class="oi-layout">
+    <section class="oi-inbox" aria-label="Conversations">
+      <div class="oi-listhead"><h2 id="inbox-heading" tabindex="-1">Conversations</h2><span id="unread-count"></span></div>
+      <label class="oi-search"><span data-icon="search"></span><input type="search" aria-label="Search conversations" placeholder="Search conversations" autocomplete="off"></label>
+      <div class="oi-filters" role="group" aria-label="Conversation filter"></div>
+      <ul class="oi-list"></ul>
+      <div class="oi-empty" hidden><b>No matching conversations</b><button type="button" id="clear">Clear search and filters</button></div>
+      <div class="oi-listfoot" role="status"></div>
+    </section>
+    <section class="oi-chat" aria-label="Conversation thread">
+      <div class="oi-threadhead">
+        <button type="button" class="oi-back" data-go="inbox" aria-label="Back to conversations" data-icon="arrow"></button>
+        <span class="oi-avatar"></span><div><h2 id="chat-heading" tabindex="-1"></h2><span id="thread-state"></span></div>
+        <button type="button" class="oi-detailsbtn" data-go="details">Details</button>
+      </div>
+      <div class="oi-log" aria-label="Messages" tabindex="0"></div>
+      <div class="oi-compose">
+        <div class="oi-compose-modes" role="group" aria-label="Composer mode">
+          <button type="button" data-mode="reply">Reply</button><button type="button" data-mode="note" data-icon="lock">Staff note</button>
+        </div>
+        <p class="oi-hint" hidden>Reopen this conversation to try a reply.</p>
+        <div id="edit-message">
+          <div class="oi-quick" aria-label="Sample replies">
+            <button type="button" data-quick="timing">Ask for timing</button><button type="button" data-quick="pickup">Confirm pickup</button>
+          </div>
+          <label class="oi-draft"><span class="oi-sr"></span><textarea rows="2" maxlength="600" dir="auto"></textarea></label>
+          <div class="oi-sendrow"><span></span><button type="button" class="oi-primary"></button></div>
+        </div>
+        <p class="oi-sr" id="notice" role="status"></p>
+      </div>
+    </section>
+    <aside class="oi-context" aria-label="Restaurant and order details">
+      <div class="oi-context-head"><button type="button" class="oi-back" data-go="chat" aria-label="Back to conversation" data-icon="arrow"></button><h2 id="details-heading" tabindex="-1">Restaurant details</h2></div>
+      <div class="oi-profile"><span class="oi-avatar"></span><b></b><span data-icon="shop"><span id="restaurant-area"></span></span></div>
+      <div class="oi-sideblock"><h3>Related order</h3><div class="oi-order"><div data-icon="order"><b></b></div><span></span><strong></strong></div></div>
+      <div class="oi-sideblock"><h3>Conversation</h3>
+        <div class="oi-field"><span>Assigned to</span><b id="owner"></b></div><div class="oi-field"><span>Status</span><b id="status"></b></div>
+        <div class="oi-actions"><button type="button" id="assign"></button><button type="button" id="done" data-icon="check"><span></span></button><button type="button" id="read"></button></div>
+      </div>
+    </aside>
+  </div>
+  <footer class="oi-footer"><span data-icon="lock">Sample data · WhatsApp not connected</span><span>Use fictional text only. Changes reset when you reload.</span></footer>
+</main>
+<noscript>Enable JavaScript to try the demo.</noscript>
+<script>
+'use strict';
+const chats = [
+  {id:1,name:'Saffron Kitchen',initials:'SK',area:'Al Khalidiyah',order:'ORD-000101',orderState:'Preparing',items:'2 × Chicken biryani · 1 × Karak tea',topic:'Pickup timing',unread:2,done:false,owner:'', messages:[
+    {kind:'in',text:'Hi! We received order ORD-000101. The biryani is on the stove.',time:'10:38'},
+    {kind:'reply',text:'Thanks. Can you confirm when it will be ready for pickup?',time:'10:39'},
+    {kind:'note',text:'Check the pickup estimate before updating the customer.',time:'10:40'},
+    {kind:'in',text:'About 15 minutes. We’ll message when it’s ready.',time:'10:42'}]},
+  {id:2,name:'Copper Grill',initials:'CG',area:'Al Nahyan',order:'ORD-000104',orderState:'Ready for pickup',items:'1 × Chicken skewers · 1 × Flatbread',topic:'Order ready',unread:1,done:false,owner:'You',messages:[{kind:'in',text:'Order ORD-000104 is packed and ready at the counter.',time:'10:28'}]},
+  {id:3,name:'Juniper Café',initials:'JC',area:'Al Bateen',order:'ORD-000108',orderState:'New order',items:'2 × Iced coffee · 1 × Banana bread',topic:'Menu change',unread:0,done:false,owner:'',messages:[{kind:'in',text:'We’re out of banana bread. Could we offer a date loaf instead?',time:'09:56'}]},
+  {id:4,name:'Palm Oven',initials:'PO',area:'Al Mushrif',order:'ORD-000099',orderState:'Picked up',items:'2 × Za’atar flatbread',topic:'Pickup confirmed',unread:0,done:true,owner:'You',messages:[{kind:'in',text:'The customer collected ORD-000099. Thanks!',time:'09:14'}]},
+];
+const iconPaths = {
+  inbox:'M3 5h18v13H3z M3 13h5l2 2h4l2-2h5', search:'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z M16 16l4 4', check:'m5 12 4 4 10-10', lock:'M7 11h10v9H7z M9 11V8a3 3 0 0 1 6 0v3', arrow:'m13 6-6 6 6 6 M7 12h13', order:'M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6', shop:'M4 10h16l-2-6H6z M5 10v10h14V10 M10 20v-6h4v6',
+};
+
+// All state is in memory. No network calls, storage or live messaging.
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const text = (selector, value) => { $(selector).textContent = value; };
+function add(parent, tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (value != null) element.textContent = value;
+  parent.append(element);
+  return element;
+}
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  for (const [attribute, value] of Object.entries({
+    'aria-hidden':'true', width:'17', height:'17', viewBox:'0 0 24 24',
+    fill:'none', stroke:'currentColor', 'stroke-width':'1.7',
+    'stroke-linecap':'round', 'stroke-linejoin':'round'
+  })) svg.setAttribute(attribute, value);
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', iconPaths[name]);
+  svg.append(path);
+  return svg;
+}
+$$('[data-icon]').forEach(el => el.prepend(icon(el.dataset.icon)));
+const filters = {
+  All: () => true, Unread: c => c.unread > 0, Mine: c => c.owner === 'You',
+  Unassigned: c => !c.owner, Done: c => c.done
+};
+const replies = {
+  timing: 'What time should we expect the order to be ready?',
+  pickup: 'Thanks for the update. We’ll let the customer know.'
+};
+const timeFormat = new Intl.DateTimeFormat('en-GB', {
+  hour:'2-digit', minute:'2-digit', timeZone:'Asia/Dubai'
+});
+const query = $('.oi-search input');
+const log = $('.oi-log');
+const draft = $('.oi-draft textarea');
+const notice = $('#notice');
+const send = $('.oi-primary');
+const drafts = new Map();
+let selected = 1;
+let filter = 'All';
+let mode = 'reply';
+const current = () => chats.find(c => c.id === selected);
+const demoStart = structuredClone(chats);
+const draftKey = () => `${selected}-${mode}`;
+
+function navigate(view) {
+  $('#inbox-app').dataset.view = view;
+  requestAnimationFrame(() => {
+    $(`#${view}-heading`).focus({preventScroll:true});
+    if (view === 'chat') log.scrollTop = log.scrollHeight;
+  });
+}
+function avatar(el, chat) {
+  el.dataset.id = chat.id;
+  el.textContent = chat.initials;
+}
+function renderList() {
+  text('#unread-count', `${chats.filter(c => c.unread).length} unread`);
+  const term = query.value.trim().toLowerCase();
+  const results = chats.filter(c => filters[filter](c) && [c.name,c.area,c.order,c.topic,
+    ...c.messages.filter(m => m.kind !== 'note').map(m => m.text)
+  ].some(value => value.toLowerCase().includes(term)))
+    .sort((a,b) => (b.activity ?? -b.id) - (a.activity ?? -a.id));
+  $$('.oi-filters button').forEach(b => b.setAttribute('aria-pressed', b.textContent === filter));
+  const list = $('.oi-list');
+  list.replaceChildren();
+  for (const chat of results) {
+    const newest = chat.messages.filter(m => m.kind !== 'note').at(-1);
+    const button = add(add(list,'li'), 'button','oi-row');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', chat.id === selected);
+    button.addEventListener('click', () => {
+      selected = chat.id;
+      chat.unread = 0;
+      mode = 'reply';
+      notice.textContent = '';
+      render();
+      navigate('chat');
+    });
+    avatar(add(button,'span','oi-avatar'),chat);
+    const content = add(button,'span','oi-rowcontent');
+    const title = add(content,'span','oi-rowtitle');
+    add(title,'b',null,chat.name);
+    add(title,'time',null,newest.time);
+    add(content,'span','oi-snippet',newest.text);
+    const tags = add(content,'span','oi-rowtags');
+    add(tags,'span',null,chat.done ? 'Done' : chat.topic);
+    if (chat.unread) add(tags,'strong',null,chat.unread).setAttribute('aria-label',`${chat.unread} unread messages`);
+  }
+  $('.oi-empty').hidden = results.length !== 0;
+  text('.oi-listfoot', `${results.length} of ${chats.length} conversations`);
+}
+function renderMessages(chat) {
+  log.replaceChildren();
+  add(add(log,'div','oi-day'),'span',null,'Sample conversation');
+  for (const message of chat.messages) {
+    const row = add(log,'article',`oi-message oi-${message.kind}`);
+    const note = message.kind === 'note';
+    const meta = add(row,'div','oi-meta',note ? 'Staff-only note' : message.kind === 'reply' ? 'Otlob · Demo reply' : chat.name);
+    if (note) meta.prepend(icon('lock'));
+    add(row,'div','oi-text',message.text).dir = 'auto';
+    add(row,'time',null,message.time);
+  }
+  log.scrollTop = log.scrollHeight;
+}
+function composerButtons() {
+  send.disabled = !draft.value.trim();
+  $$('[data-quick]').forEach(b => b.disabled = !!draft.value);
+}
+function renderComposer(chat) {
+  const note = mode === 'note';
+  const closed = !note && chat.done;
+  $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  $('.oi-hint').hidden = !closed;
+  $('#edit-message').hidden = closed;
+  $('.oi-quick').hidden = note;
+  $('.oi-draft').classList.toggle('oi-draft-note', note);
+  text('.oi-draft .oi-sr', note ? 'Staff note text' : 'Demo reply text');
+  draft.placeholder = note ? 'Write a note for staff…' : 'Write a sample reply…';
+  draft.value = drafts.get(draftKey()) ?? '';
+  text('.oi-sendrow span', note ? 'Separate from replies' : 'No message will be sent');
+  send.textContent = note ? 'Add staff note' : 'Add demo reply';
+  composerButtons();
+}
+function renderDetails(chat) {
+  avatar($('.oi-profile .oi-avatar'),chat);
+  text('.oi-profile b',chat.name);
+  text('#restaurant-area',`${chat.area} · Sample restaurant`);
+  text('.oi-order b',chat.order);
+  text('.oi-order > span',chat.items);
+  text('.oi-order strong',chat.orderState);
+  text('#owner',chat.owner || 'No one');
+  text('#status',chat.done ? 'Done' : 'Open');
+  text('#assign',chat.owner ? 'Unassign' : 'Assign to me');
+  text('#done span',chat.done ? 'Reopen' : 'Mark done');
+  text('#read',chat.unread ? 'Mark read' : 'Mark unread');
+}
+function render() {
+  const chat = current();
+  renderList();
+  avatar($('.oi-threadhead .oi-avatar'),chat);
+  text('#chat-heading',chat.name);
+  text('#thread-state',`${chat.owner ? 'Assigned to you' : 'Unassigned'} · ${chat.done ? 'Done' : 'Open'}`);
+  renderMessages(chat);
+  renderComposer(chat);
+  renderDetails(chat);
+}
+
+for (const name of Object.keys(filters)) {
+  const button = add($('.oi-filters'),'button',null,name);
+  button.type = 'button';
+  button.addEventListener('click', () => { filter = name; renderList(); });
+}
+query.addEventListener('input', renderList);
+$('#clear').addEventListener('click', () => { query.value = ''; filter = 'All'; renderList(); query.focus(); });
+$$('[data-go]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.go)));
+$$('[data-mode]').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; notice.textContent = ''; renderComposer(current());
+}));
+function saveDraft() { drafts.set(draftKey(),draft.value); composerButtons(); }
+draft.addEventListener('input', saveDraft);
+$$('[data-quick]').forEach(b => b.addEventListener('click', () => {
+  draft.value = replies[b.dataset.quick]; saveDraft(); draft.focus();
+}));
+send.addEventListener('click', () => {
+  const chat = current();
+  const value = draft.value.trim();
+  if (!value || (mode === 'reply' && chat.done)) return;
+  chat.messages.push({kind:mode, text:value, time:timeFormat.format(new Date())});
+  if (mode === 'reply') chat.activity = Date.now();
+  drafts.delete(draftKey());
+  render();
+  notice.textContent = mode === 'note' ? 'Staff note added in this preview.' : 'Sample reply added. Nothing was sent.';
+  draft.focus();
+});
+$('#assign').addEventListener('click', () => { const c = current(); c.owner = c.owner ? '' : 'You'; render(); });
+$('#done').addEventListener('click', () => { const c = current(); c.done = !c.done; if (c.done) c.unread = 0; render(); });
+$('#read').addEventListener('click', () => { const c = current(); c.unread = c.unread ? 0 : 1; render(); });
+// This front-end mock is deliberately not authentication or access control.
+const gate = $('#demo-gate');
+const login = $('#demo-login');
+const app = $('#inbox-app');
+const error = $('#login-error');
+const user = $('#demo-user');
+const password = $('#demo-pass');
+$('#login-button').disabled = false;
+gate.addEventListener('submit', e => {
+  e.preventDefault();
+  if (user.value !== 'Ahmed' || password.value !== 'Ahmed') {
+    error.hidden = false;
+    password.value = '';
+    password.focus();
+    return;
+  }
+  gate.reset();
+  error.hidden = true;
+  login.hidden = true;
+  app.hidden = false;
+  render();
+  navigate('inbox');
+});
+$('.oi-exit').addEventListener('click', () => {
+  app.hidden = true;
+  chats.splice(0, chats.length, ...structuredClone(demoStart));
+  selected = 1;
+  filter = 'All';
+  mode = 'reply';
+  query.value = '';
+  drafts.clear();
+  notice.textContent = '';
+  login.hidden = false;
+  user.focus();
+});
+</script>
+</body>
+</html>
